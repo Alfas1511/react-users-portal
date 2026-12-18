@@ -20,19 +20,30 @@ export default function UsersPage() {
   };
 
   return (
-    <div style={{ maxWidth: "500px", margin: "0 auto" }}>
+    <div style={{ margin: "0 auto" }}>
       <h2>User Management</h2>
 
       <AddUserForm onAddUser={handleAddUser} />
+
+      <hr style={{ margin: "20px 0" }} />
 
       {/* Conditional Rendering */}
       {users.length === 0 ? (
         <p>No users found.</p>
       ) : (
-        /* Rendering Lists: Always provide a unique, stable 'key' prop */
-        users.map((user) => (
-          <UserCard key={user.id} user={user} onDelete={handleDeleteUser} />
-        ))
+        <div
+          style={{
+            display: "flex",
+            gap: "8px",
+            margin: "auto 0",
+            flexWrap: "wrap",
+          }}
+        >
+          {/* Rendering Lists: Always provide a unique, stable 'key' prop */}
+          {users.map((user) => (
+            <UserCard key={user.id} user={user} onDelete={handleDeleteUser} />
+          ))}
+        </div>
       )}
     </div>
   );
